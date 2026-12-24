@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Hunter | US Business Research</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: #f8fafc;
+}
+header {
+  padding: 24px 8%;
+  border-bottom: 1px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; color: #38bdf8; }
+nav a { color: #cbd5e1; margin-left: 20px; text-decoration: none; }
+main { max-width: 950px; margin: 70px auto; padding: 20px; }
+.hero { text-align: center; }
+h1 { font-size: 42px; margin-bottom: 15px; }
+.hero p { color: #cbd5e1; line-height: 1.7; }
+.panel {
+  margin-top: 35px;
+  background: #1e293b;
+  padding: 28px;
+  border-radius: 14px;
+}
+label { display: block; margin: 15px 0 8px; }
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+button {
+  margin-top: 18px;
+  padding: 14px 22px;
+  background: #0284c7;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  margin-top: 20px;
+  color: #bae6fd;
+  line-height: 1.7;
+}
+.note { color: #94a3b8; font-size: 13px; }
+section { margin-top: 45px; line-height: 1.8; }
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #94a3b8;
+  border-top: 1px solid #334155;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DOMAIN HUNTER</div>
+  <nav><a href="#about">About</a><a href="#search">Research</a></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Discover Business Domain Opportunities</h1>
+    <p>
+      Research US businesses, explore company information,
+      and identify domain names worth checking.
+    </p>
+  </div>
+
+  <div class="panel" id="search">
+    <h2>Domain Research</h2>
+    <label for="company">Company Name</label>
+    <input id="company" placeholder="Enter company name">
+
+    <label for="domain">Domain Name</label>
+    <input id="domain" placeholder="example.com">
+
+    <button onclick="checkDomain()">Check Domain</button>
+    <div id="result"></div>
+    <p class="note">
+      This demo does not verify live domain availability.
+      Confirm availability with an accredited registrar.
+    </p>
+  </div>
+
+  <section id="about">
+    <h2>About Domain Hunter</h2>
+    <p>
+      Domain Hunter is a business research project focused
+      on discovering publicly available business information
+      from sources that permit its use and researching domain
+      registration opportunities.
+    </p>
+    <h2>Our Research Process</h2>
+    <p>
+      Company research, domain name discovery, historical
+      domain research, and availability verification.
+    </p>
+  </section>
+</main>
+
+<footer>
+  Domain Hunter | Business Research Project
+</footer>
+
+<script>
+function checkDomain() {
+  const company = document.getElementById("company").value.trim();
+  const domain = document.getElementById("domain").value.trim();
+  const result = document.getElementById("result");
+
+  if (!company && !domain) {
+    result.textContent = "Please enter a company name or domain.";
+    return;
+  }
+
+  if (domain) {
+    const cleanDomain = domain.replace(/^https?:\/\//, "").split("/")[0];
+    result.innerHTML =
+      "Research target: <strong>" +
+      cleanDomain.replace(/[&<>"']/g, "") +
+      "</strong><br>Live availability has not been checked. " +
+      "Please verify with a domain registrar.";
+  } else {
+    result.textContent =
+      "Company research target: " + company +
+      ". No company data has been retrieved yet.";
+  }
+}
+</script>
+
+</body>
+</html>
